@@ -274,6 +274,10 @@
 <style>
 .logo-anim{height:46px;width:46px;object-fit:contain;filter:drop-shadow(0 0 7px rgba(34,211,238,.5))}
 </style>
+<style>
+.ia-strip{background:linear-gradient(90deg,rgba(124,58,237,.18),rgba(6,182,212,.18));border-top:1px solid rgba(139,92,246,.35);border-bottom:1px solid rgba(34,211,238,.35);padding:13px 0;text-align:center;font-size:1.02rem}
+.ia-strip b{background:linear-gradient(90deg,#a855f7,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
 </head>
   <body>
 
@@ -309,6 +313,7 @@
               <span class="hbadge"><b>✓</b> Livraison incluse</span>
               <span class="hbadge"><b>✓</b> Clipia OS installé</span>
               <span class="hbadge"><b>✓</b> Prêt à l'emploi</span>
+              <span class="hbadge"><b>✓</b> IA Clipia X10 Ultra embarquée</span>
             </div>
           </div>
           <div class="hero-img">
@@ -333,6 +338,7 @@
           <p class="addr-sub">Cette boutique est hébergée sur GitHub Pages et se met à jour automatiquement à chaque nouveau produit ajouté : même adresse permanente, republication en 1 à 2 minutes. Le bouton « Mettre à jour » en bas de page force l'affichage de la dernière version.</p>
         </div>
       </section>
+    <div class="ia-strip"><div class="wrap">Tous nos produits sont équipés de l'intelligence artificielle <b>Clipia X10 Ultra</b>, embarquée en local.</div></div>
 
       <!-- ÉCHELLE DE GAMME -->
       <div class="wrap ladder" id="echelle">
@@ -572,7 +578,7 @@
           var card = document.createElement('article');
           card.className = 'card' + (m.pop ? ' hot' : '');
           card.id = 'card-' + m.id;
-          var details = m.details.map(function(d){ return '<li>' + d + '</li>'; }).join('');
+          var details = (m.details.some(function(d){ return d.indexOf('X10 Ultra') >= 0; }) ? m.details : m.details.concat(['IA embarquée en local : Clipia X10 Ultra'])).map(function(d){ return '<li>' + d + '</li>'; }).join('');
           card.innerHTML =
             '<div class="ph' + (m.gal ? ' phslides' : '') + '"' + (m.gal ? ' data-gal="' + m.gal.join('|') + '"' : '') + '><img src="' + m.img + '" alt="' + m.alt + '" loading="lazy" />' +
             '<span class="model">CLIPIA ' + m.id + '</span><span class="cat">' + m.catLabel + '</span>' +
@@ -584,7 +590,7 @@
             '<li><span>Mémoire</span><b>' + m.ram + '</b></li>' +
             '<li><span>Stockage</span><b>' + m.ssd + '</b></li>' +
             '<li><span>Graphique</span><b>' + m.gpu + '</b></li>' +
-            '<li style="grid-column:1/-1"><span>Boîtier — modèle réel, entrepôt local</span><b>' + m.boitier + '</b></li></ul>' +
+            '<li style="grid-column:1/-1"><span>Boîtier — modèle réel, entrepôt local</span><b>' + m.boitier + '</b></li>' + '<li style="grid-column:1/-1"><span>Intelligence artificielle</span><b>Clipia X10 Ultra embarquée en local</b></li></ul>' +
             '<details class="more"><summary>En savoir plus</summary><div class="txt"><ul>' + details + '</ul>' +
             '<p>Prix total : <strong style="color:var(--txt)">' + fmt(m.price) + '</strong> — montage main &amp; livraison inclus, sans aucun autre frais.</p>' +
             '<p>Clipia OS installé, machine testée avant envoi, garantie 2 ans.</p></div></details>' +
@@ -640,7 +646,7 @@
         } else {
           mediaHtml = '<img src="' + m.img + '" alt="' + m.alt + '" />' + (m.img2 ? '<img src="' + m.img2 + '" alt="' + m.alt + ' — autre angle" style="margin-top:12px" />' : '');
         }
-        var details = m.details.map(function(d){ return '<li>' + d + '</li>'; }).join('');
+        var details = (m.details.some(function(d){ return d.indexOf('X10 Ultra') >= 0; }) ? m.details : m.details.concat(['IA embarquée en local : Clipia X10 Ultra'])).map(function(d){ return '<li>' + d + '</li>'; }).join('');
         var optsHtml = '';
         if (m.opts && m.opts.length){
           optsHtml = '<div class="opts"><p class="use" style="margin:12px 0 6px"><b>Options — ajout au total</b></p>' + m.opts.map(function(o){ return '<label style="display:block;margin:5px 0;cursor:pointer"><input type="checkbox" class="ficheOpt" data-p="' + o.p + '" data-n="' + o.n + '" /> ' + o.n + ' — +' + o.p + ' €</label>'; }).join('') + '</div>';
@@ -655,7 +661,7 @@
           '<li><span>Mémoire</span><b>' + m.ram + '</b></li>' +
           '<li><span>Stockage</span><b>' + m.ssd + '</b></li>' +
           '<li><span>Graphique</span><b>' + m.gpu + '</b></li>' +
-          '<li style="grid-column:1/-1"><span>Boîtier — modèle réel, entrepôt local</span><b>' + m.boitier + '</b></li></ul>' +
+          '<li style="grid-column:1/-1"><span>Boîtier — modèle réel, entrepôt local</span><b>' + m.boitier + '</b></li>' + '<li style="grid-column:1/-1"><span>Intelligence artificielle</span><b>Clipia X10 Ultra embarquée en local</b></li></ul>' +
           '<ul class="det">' + details + '</ul>' +
           '<ul class="lines breakdown">' +
           '<li class="total"><span>Total</span><span id="ficheTotal">' + fmt(m.price) + '</span></li></ul>' + optsHtml +
