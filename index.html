@@ -267,6 +267,10 @@
 <style>
 .phslides img{transition:opacity .35s ease}
 </style>
+<style>
+.btn-stripe{display:block;text-align:center;margin-top:10px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font:inherit;font-weight:800;border-radius:12px;padding:13px 16px;text-decoration:none}
+.actions a.stripe-link{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:800;border-radius:12px;padding:11px 14px;min-height:46px;text-decoration:none;white-space:nowrap}
+</style>
 </head>
   <body>
 
@@ -477,12 +481,12 @@
 
       /* ================= GAMME H ================= */
       var MACHINES = [
-        { id:'H1', name:'Essentiel', cat:'bureautique', catLabel:'Bureautique', img:'assets/h1-ds900wd-reel.webp', img2:'assets/h1-vue3.webp', gal:['assets/h1-ds900wd-reel.webp','assets/h1-vue3.webp'], alt:'Vrai boîtier tour noir à façade en bois véritable et verre trempé, fenêtre latérale', perf:22, price:477.81,
+        { id:'H1', name:'Essentiel', cat:'bureautique', catLabel:'Bureautique', img:'assets/h1-ds900wd-reel.webp', img2:'assets/h1-vue3.webp', gal:['assets/h1-ds900wd-reel.webp','assets/h1-vue3.webp'], buy:'https://buy.stripe.com/4gM00jfsJcwHcjudua4F21p', buyVar:{'Ventilateur arrière noir silencieux':'https://buy.stripe.com/9B6dR9gwN0NZ4R2fCi4F21q','Ventilateur arrière LED':'https://buy.stripe.com/7sY14n1BT0NZerC2Pw4F21r','Ventilateur arrière noir silencieux|Ventilateur arrière LED':'https://buy.stripe.com/cNi7sL3K1cwHcjugGm4F21s'}, alt:'Vrai boîtier tour noir à façade en bois véritable et verre trempé, fenêtre latérale', perf:22, price:477.81,
           boitier:'Tour noire, façade en bois véritable et verre trempé, fenêtre latérale',
           cpu:'4 cœurs · jusqu\u2019à 4,0 GHz', ram:'8 Go', ssd:'256 Go SSD rapide', gpu:'Graphique intégré fluide',
           use:'Clipia H1 — l\u2019ordinateur de bureau élégant pour la maison et le bureau. Sa façade en bois véritable et sa vitre latérale en verre trempé en font un meuble autant qu\u2019un ordinateur. Processeur 4 cœurs jusqu\u2019à 4,0 GHz avec graphique intégré, 8 Go de mémoire vive DDR4-3200 (extensible à 16 Go), SSD rapide de 256 Go, alimentation 450 W certifiée 80+ Bronze. Ventilation arrière au choix en option : silencieux noir ou LED. Livré sans système d\u2019exploitation, prêt pour Windows ou Linux. Montage et livraison inclus.',
           details:['Tour noire, fenêtre latérale et façade en bois véritable et verre trempé, Ventilateur arrière en option : noir silencieux +25 € ou LED +40 €.','Double sortie écran pour travailler sur deux affichages. Alimentation 450 W 80+ Bronze.','Format compact qui se pose partout, démarrage en quelques secondes.','Idéal : télétravail, comptabilité, école, démarches en ligne.','IA embarquée en local : Clipia X10 Ultra'], opts:[{n:'Ventilateur arrière noir silencieux',p:25},{n:'Ventilateur arrière LED',p:40}] },
-        { id:'H2', name:'Confort', cat:'bureautique', catLabel:'Bureautique', img:'assets/h2-nox-reel.webp', img2:'assets/h2-vue2.webp', gal:['assets/h2-nox-reel.webp','assets/h2-vue2.webp','assets/h2-vue3.webp'], alt:'Vrai boîtier tour blanc à façade bois clair, verre trempé', perf:32, price:799,
+        { id:'H2', name:'Confort', cat:'bureautique', catLabel:'Bureautique', img:'assets/h2-nox-reel.webp', img2:'assets/h2-vue2.webp', gal:['assets/h2-nox-reel.webp','assets/h2-vue2.webp','assets/h2-vue3.webp'], buy:'https://buy.stripe.com/4gM6oH5S954fdny0Ho4F21t', buyVar:{'Ventilateur simple noir':'https://buy.stripe.com/7sYaEXdkB1S3fvG89Q4F21u','Ventilateur simple blanc':'https://buy.stripe.com/8x2cN5fsJaozbfq1Ls4F21v','Ventilateur simple transparent':'https://buy.stripe.com/7sYeVd5S968jgzKdua4F21w','Ventilateur LED':'https://buy.stripe.com/00wbJ12FX68j4R289Q4F21x'}, alt:'Vrai boîtier tour blanc à façade bois clair, verre trempé', perf:32, price:799,
           boitier:'Boîtier blanc et bois, verre trempé, USB-C',
           cpu:'6 cœurs · jusqu\u2019à 4,4 GHz', ram:'16 Go DDR4-3200 (extensible)', ssd:'SSD NVMe 500 Go', gpu:'Graphique intégré',
           use:'Clipia H2 — le bureau élégant qui monte en puissance. Boîtier blanc à façade de bois clair et vitre en verre trempé, connectique USB-C en façade. Processeur 6 cœurs jusqu\u2019à 4,4 GHz avec graphique intégré, 16 Go de mémoire DDR4-3200, SSD NVMe rapide de 500 Go, alimentation 550 W certifiée 80+ Bronze et 3 ventilateurs silencieux inclus. Ventilateur au choix en option : simple noir, blanc ou transparent, ou LED. Livré sans système d\u2019exploitation, prêt pour Windows ou Linux. Montage et livraison inclus.',
@@ -590,7 +594,7 @@
             '<p>Clipia OS installé, machine testée avant envoi, garantie 2 ans.</p></div></details>' +
             '<div class="price-row"><div class="price">' + fmt(m.price) + '<small>✓ montage + livraison inclus</small></div>' +
             '<div class="actions"><button class="fichebtn" type="button">Fiche complète</button>' +
-            '<button class="add" type="button">Ajouter au panier</button></div></div></div>';
+            '<button class="add" type="button">Ajouter au panier</button>' + (m.buy ? '<a class="stripe-link" href="' + m.buy + '" target="_blank" rel="noopener">Acheter</a>' : '') + '</div></div></div>';
           card.querySelector('.add').addEventListener('click', function(){
             addToCart('Clipia ' + m.id + ' — ' + m.name, m.price, m.catLabel);
           });
@@ -659,8 +663,8 @@
           '<ul class="det">' + details + '</ul>' +
           '<ul class="lines breakdown">' +
           '<li class="total"><span>Total</span><span id="ficheTotal">' + fmt(m.price) + '</span></li></ul>' + optsHtml +
-          '<p class="use">Clipia OS installé, machine testée avant envoi, garantie 2 ans. Prix d\u2019exemple : disponibilité et prix final confirmés avant tout paiement.</p>' +
-          '<button class="btn btn-pri" id="ficheAdd" type="button">Ajouter le Clipia ' + m.id + ' au panier — ' + fmt(m.price) + '</button></div></div>';
+          '<p class="use">Clipia OS installé, machine testée avant envoi, garantie 2 ans. ' + (m.buy ? 'Paiement sécurisé par Stripe. Livraison : 10 € par article, ajoutée au paiement.' : 'Prix d\u2019exemple : disponibilité et prix final confirmés avant tout paiement.') + '</p>' +
+          '<button class="btn btn-pri" id="ficheAdd" type="button">Ajouter le Clipia ' + m.id + ' au panier — ' + fmt(m.price) + '</button>' + (m.buy ? '<a class="btn-stripe" id="ficheBuy" href="' + m.buy + '" target="_blank" rel="noopener">Acheter maintenant — paiement sécurisé Stripe</a>' : '') + '</div></div>';
         document.getElementById('ficheAdd').addEventListener('click', function(){
           var tot = m.price; var chosen = [];
           document.querySelectorAll('.ficheOpt').forEach(function(c){ if (c.checked){ tot += parseFloat(c.getAttribute('data-p')); chosen.push(c.getAttribute('data-n')); } });
@@ -673,6 +677,10 @@
             document.querySelectorAll('.ficheOpt').forEach(function(x){ if (x.checked) t2 += parseFloat(x.getAttribute('data-p')); });
             var ft = document.getElementById('ficheTotal'); if (ft) ft.textContent = fmt(t2);
             var fb = document.getElementById('ficheAdd'); if (fb) fb.textContent = 'Ajouter le Clipia ' + m.id + ' au panier — ' + fmt(t2);
+            var chosen2 = [];
+            document.querySelectorAll('.ficheOpt').forEach(function(x){ if (x.checked) chosen2.push(x.getAttribute('data-n')); });
+            var fbuy = document.getElementById('ficheBuy');
+            if (fbuy && m.buy){ fbuy.setAttribute('href', (m.buyVar && m.buyVar[chosen2.join('|')]) || m.buy); }
           });
         });
         if (window._slTimer){ clearInterval(window._slTimer); window._slTimer = null; }
