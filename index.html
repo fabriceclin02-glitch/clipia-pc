@@ -264,6 +264,9 @@
 .sl-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(20,16,32,.35);background:rgba(255,255,255,.65);cursor:pointer;padding:0}
 .sl-dot.on{background:#7c3aed}
 </style>
+<style>
+.phslides img{transition:opacity .35s ease}
+</style>
 </head>
   <body>
 
@@ -474,12 +477,12 @@
 
       /* ================= GAMME H ================= */
       var MACHINES = [
-        { id:'H1', name:'Essentiel', cat:'bureautique', catLabel:'Bureautique', img:'assets/h1-ds900wd-logo.webp', img2:'assets/h1-ds900wd-reel.webp', alt:'Vrai boîtier tour noir à façade en bois véritable et verre trempé, fenêtre latérale, logo Clipia H1', perf:22, price:477.81,
-          boitier:'Tour noire, façade en bois véritable et verre trempé, fenêtre latérale, logo Clipia H1',
+        { id:'H1', name:'Essentiel', cat:'bureautique', catLabel:'Bureautique', img:'assets/h1-ds900wd-reel.webp', img2:'assets/h1-vue3.webp', gal:['assets/h1-ds900wd-reel.webp','assets/h1-vue3.webp'], alt:'Vrai boîtier tour noir à façade en bois véritable et verre trempé, fenêtre latérale', perf:22, price:477.81,
+          boitier:'Tour noire, façade en bois véritable et verre trempé, fenêtre latérale',
           cpu:'4 cœurs · jusqu\u2019à 4,0 GHz', ram:'8 Go', ssd:'256 Go SSD rapide', gpu:'Graphique intégré fluide',
           use:'Clipia H1 — l\u2019ordinateur de bureau élégant pour la maison et le bureau. Sa façade en bois véritable et sa vitre latérale en verre trempé en font un meuble autant qu\u2019un ordinateur. Processeur 4 cœurs jusqu\u2019à 4,0 GHz avec graphique intégré, 8 Go de mémoire vive DDR4-3200 (extensible à 16 Go), SSD rapide de 256 Go, alimentation 450 W certifiée 80+ Bronze. Ventilation arrière au choix en option : silencieux noir ou LED. Livré sans système d\u2019exploitation, prêt pour Windows ou Linux. Montage et livraison inclus.',
           details:['Tour noire, fenêtre latérale et façade en bois véritable et verre trempé, Ventilateur arrière en option : noir silencieux +25 € ou LED +40 €.','Double sortie écran pour travailler sur deux affichages. Alimentation 450 W 80+ Bronze.','Format compact qui se pose partout, démarrage en quelques secondes.','Idéal : télétravail, comptabilité, école, démarches en ligne.','IA embarquée en local : Clipia X10 Ultra'], opts:[{n:'Ventilateur arrière noir silencieux',p:25},{n:'Ventilateur arrière LED',p:40}] },
-        { id:'H2', name:'Confort', cat:'bureautique', catLabel:'Bureautique', img:'assets/h2-nox-logo.webp', img2:'assets/h2-nox-reel.webp', alt:'Vrai boîtier tour blanc à façade bois clair, verre trempé, logo Clipia H2', perf:32, price:799,
+        { id:'H2', name:'Confort', cat:'bureautique', catLabel:'Bureautique', img:'assets/h2-nox-reel.webp', img2:'assets/h2-vue2.webp', gal:['assets/h2-nox-reel.webp','assets/h2-vue2.webp','assets/h2-vue3.webp'], alt:'Vrai boîtier tour blanc à façade bois clair, verre trempé', perf:32, price:799,
           boitier:'Boîtier blanc et bois, verre trempé, USB-C',
           cpu:'6 cœurs · jusqu\u2019à 4,4 GHz', ram:'16 Go DDR4-3200 (extensible)', ssd:'SSD NVMe 500 Go', gpu:'Graphique intégré',
           use:'Clipia H2 — le bureau élégant qui monte en puissance. Boîtier blanc à façade de bois clair et vitre en verre trempé, connectique USB-C en façade. Processeur 6 cœurs jusqu\u2019à 4,4 GHz avec graphique intégré, 16 Go de mémoire DDR4-3200, SSD NVMe rapide de 500 Go, alimentation 550 W certifiée 80+ Bronze et 3 ventilateurs silencieux inclus. Ventilateur au choix en option : simple noir, blanc ou transparent, ou LED. Livré sans système d\u2019exploitation, prêt pour Windows ou Linux. Montage et livraison inclus.',
@@ -571,7 +574,7 @@
           card.id = 'card-' + m.id;
           var details = m.details.map(function(d){ return '<li>' + d + '</li>'; }).join('');
           card.innerHTML =
-            '<div class="ph"><img src="' + m.img + '" alt="' + m.alt + '" loading="lazy" />' +
+            '<div class="ph' + (m.gal ? ' phslides' : '') + '"' + (m.gal ? ' data-gal="' + m.gal.join('|') + '"' : '') + '><img src="' + m.img + '" alt="' + m.alt + '" loading="lazy" />' +
             '<span class="model">CLIPIA ' + m.id + '</span><span class="cat">' + m.catLabel + '</span>' +
             (m.pop ? '<span class="pop">Le plus choisi</span>' : '') + '</div>' +
             '<div class="body"><h3>Clipia ' + m.id + ' — ' + m.name + '<small>' + m.use + '</small></h3>' +
@@ -592,10 +595,26 @@
             addToCart('Clipia ' + m.id + ' — ' + m.name, m.price, m.catLabel);
           });
           card.querySelector('.fichebtn').addEventListener('click', function(){ openFiche(m.id); });
-          grid.appendChild(card);
+          grid.appendChild(card); startCardSlides();
         });
       }
       renderGrid();
+
+      function startCardSlides(){
+        document.querySelectorAll('.phslides').forEach(function(box){
+          if (box.getAttribute('data-started')) return;
+          box.setAttribute('data-started', '1');
+          var urls = box.getAttribute('data-gal').split('|');
+          if (urls.length < 2) return;
+          var im = box.querySelector('img');
+          var k = 0;
+          setInterval(function(){
+            k = (k + 1) % urls.length;
+            im.style.opacity = '0';
+            setTimeout(function(){ im.src = urls[k]; im.style.opacity = '1'; }, 350);
+          }, 3200);
+        });
+      }
 
       /* ================= FICHE PRODUIT ================= */
       var fiche = document.getElementById('fiche');
@@ -603,7 +622,7 @@
         var m = null;
         MACHINES.forEach(function(x){ if (x.id === id) m = x; });
         if (!m) return;
-        var views = [m.img]; if (m.img2) views.push(m.img2);
+        var views = (m.gal && m.gal.length) ? m.gal.slice() : [m.img]; if (!m.gal && m.img2) views.push(m.img2);
         var mediaHtml;
         if ((m.id === 'H1' || m.id === 'H2') && views.length > 1){
           mediaHtml = '<div class="slideshow" id="slideshow"><div class="slides">' + views.map(function(v, vi){ return '<img src="' + v + '" alt="' + m.alt + '" class="slide' + (vi === 0 ? ' on' : '') + '" />'; }).join('') + '</div><button type="button" class="sl-btn prev" id="slPrev" aria-label="Vue précédente">\u2039</button><button type="button" class="sl-btn next" id="slNext" aria-label="Vue suivante">\u203a</button><div class="sl-dots">' + views.map(function(v, vi){ return '<button type="button" class="sl-dot' + (vi === 0 ? ' on' : '') + '" data-i="' + vi + '" aria-label="Vue ' + (vi + 1) + '"></button>'; }).join('') + '</div></div>';
