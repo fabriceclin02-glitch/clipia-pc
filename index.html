@@ -272,11 +272,17 @@
 .actions a.stripe-link{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:800;border-radius:12px;padding:11px 14px;min-height:46px;text-decoration:none;white-space:nowrap}
 </style>
 <style>
-.logo-anim{height:54px;width:54px;object-fit:contain;filter:drop-shadow(0 0 7px rgba(34,211,238,.5))}
+.logo-anim{height:76px;width:76px;object-fit:cover;border-radius:12px;filter:drop-shadow(0 0 7px rgba(34,211,238,.5))}
 </style>
 <style>
 .ia-strip{background:linear-gradient(90deg,rgba(124,58,237,.18),rgba(6,182,212,.18));border-top:1px solid rgba(139,92,246,.35);border-bottom:1px solid rgba(34,211,238,.35);padding:13px 0;text-align:center;font-size:1.02rem}
 .ia-strip b{background:linear-gradient(90deg,#a855f7,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<style>
+.bar{padding:16px 0}
+.slogan{display:block;font-size:.84rem;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.45;max-width:480px}
+.slogan b{background:linear-gradient(90deg,#a855f7,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+@media (max-width:640px){.slogan{font-size:.72rem;max-width:240px}.logo-anim{height:58px;width:58px}}
 </style>
 </head>
   <body>
@@ -284,8 +290,8 @@
     <header>
       <div class="wrap bar">
         <a class="logo" href="#top" aria-label="Clipia PC IA — accueil">
-          <img class="logo-anim" src="assets/logo-embleme-icon-anim.webp" alt="Clipia PC IA" width="46" height="46" />
-          <span><span class="lname">CLIPIA <em>PC IA</em></span><span class="ltag">MACHINES MONTÉES MAIN</span></span>
+          <img class="logo-anim" src="assets/logo-embleme-icon-noir-anim.webp" alt="Clipia PC IA" width="46" height="46" />
+          <span><span class="lname">CLIPIA <em>PC IA</em></span><span class="slogan">Votre PC haut de gamme équipé de <b>Clipia X10 Ultra</b>, votre intelligence artificielle.</span></span>
         </a>
         <nav>
           <a href="#gamme">La gamme H</a>
