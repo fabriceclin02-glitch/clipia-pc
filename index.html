@@ -237,7 +237,7 @@
       .pano-kicker{color:var(--cyan);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin:0 0 6px}
       .pano-name{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:0 0 6px;line-height:1.08}
       .pano-price{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;margin:8px 0 2px}
-      .pano-price small{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+      .pano-price small{display:block;font-size:.8rem;color:var(--muted);font-weight:600} .pano-specs{color:var(--muted);font-size:.98rem;font-weight:600;margin:8px 0 2px;line-height:1.45}
       .pano-perf{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;max-width:340px;margin:12px 0 16px}
       .pano-perf i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:99px}
       .pano-cta{display:inline-block;background:linear-gradient(90deg,var(--violet),#9333ea);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;font-size:1rem}
@@ -689,20 +689,19 @@
           optsHtml = '<div class="opts"><p class="use" style="margin:12px 0 6px"><b>Options — ajout au total</b></p>' + m.opts.map(function(o){ return '<label style="display:block;margin:5px 0;cursor:pointer"><input type="checkbox" class="ficheOpt" data-p="' + o.p + '" data-n="' + o.n + '" /> ' + o.n + ' — +' + o.p + ' €</label>'; }).join('') + '</div>';
         }
         document.getElementById('ficheBody').innerHTML =
-          '<div class="cols"><div>' + mediaHtml + '</div>' +
-          '<div><h2>Clipia ' + m.id + ' — ' + m.name + '</h2>' +
-          '<p class="catlab">' + m.catLabel + ' · Puissance ' + m.perf + '/100</p>' +
-          '<p class="use">' + m.use + '</p>' +
-          '<ul class="specs">' +
+          '<div class="cols"><div>' + mediaHtml + '<ul class="specs">' +
           '<li><span>Processeur</span><b>' + m.cpu + '</b></li>' +
           '<li><span>Mémoire</span><b>' + m.ram + '</b></li>' +
           '<li><span>Stockage</span><b>' + m.ssd + '</b></li>' +
           '<li><span>Graphique</span><b>' + m.gpu + '</b></li>' +
-          '<li style="grid-column:1/-1"><span>Boîtier — modèle réel, entrepôt local</span><b>' + m.boitier + '</b></li>' + '<li style="grid-column:1/-1"><span>Intelligence artificielle</span><b>Clipia X10 Ultra embarquée en local</b></li></ul>' +
+          '<li style="grid-column:1/-1"><span>Boîtier — modèle réel, entrepôt local</span><b>' + m.boitier + '</b></li>' + '<li style="grid-column:1/-1"><span>Intelligence artificielle</span><b>Clipia X10 Ultra embarquée en local</b></li></ul>' + '</div>' +
+          '<div><h2>Clipia ' + m.id + ' — ' + m.name + '</h2>' +
+          '<p class="catlab">' + m.catLabel + ' · Puissance ' + m.perf + '/100</p>' +
+          '<p class="use">' + m.use + '</p>' +
           '<ul class="det">' + details + '</ul>' +
           '<ul class="lines breakdown">' +
           '<li class="total"><span>Total' + (m.note ? ' <span class="sg-note">' + m.note + '</span>' : '') + '</span><span id="ficheTotal">' + fmt(m.price) + '</span></li></ul>' + optsHtml +
-          '<p class="use">Clipia OS installé, machine testée avant envoi, garantie 2 ans. ' + (m.buy ? 'Paiement sécurisé par Stripe. Livraison : 10 € par article, ajoutée au paiement.' : 'Configuration en préparation — bientôt disponible à la commande.') + '</p>' +
+          '<p class="use">Clipia OS installé, machine testée avant envoi, garantie 2 ans. ' + (m.buy ? 'Paiement sécurisé par Stripe. Livraison : 10 €, incluse dans le lien de paiement.' : 'Configuration en préparation — bientôt disponible à la commande.') + '</p>' +
           '<button class="btn btn-pri" id="ficheAdd" type="button">Ajouter le Clipia ' + m.id + ' au panier — ' + fmt(m.price) + '</button>' + (m.buy ? '<a class="btn-stripe" id="ficheBuy" href="' + m.buy + '" target="_blank" rel="noopener">Acheter maintenant — paiement sécurisé Stripe</a>' : '') + '</div></div>';
         document.getElementById('ficheAdd').addEventListener('click', function(){
           var tot = m.price; var chosen = [];
@@ -983,6 +982,7 @@
       '<div class="pano-txt"><p class="pano-kicker">Clipia ' + m.id + ' — ' + (m.catLabel || '') + '</p>' +
       '<h3 class="pano-name">' + m.name + '</h3>' +
       '<p class="pano-price">' + fmt(m.price) + (m.note ? '<small>' + m.note + '</small>' : '') + '</p>' +
+      '<p class="pano-specs">' + m.cpu + ' · ' + m.ram + ' · ' + m.ssd + ' · ' + m.gpu + '</p>' +
       '<div class="pano-perf"><i style="width:' + (m.perf || 0) + '%"></i></div>' +
       '<button type="button" class="pano-cta">Voir la fiche ' + m.id + '</button></div>';
     d.querySelector('.pano-cta').addEventListener('click', function(){ openFiche(m.id); });
