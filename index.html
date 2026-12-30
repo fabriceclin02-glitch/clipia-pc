@@ -337,7 +337,7 @@
         <div class="wrap">
           <div>
             <h1>Un Clipia. <span class="grad">Ton niveau.</span><br />Zéro prise de tête.</h1>
-            <p class="lead">10 machines, du <strong>Clipia H1</strong> bureautique au <strong>Clipia H10</strong> IA ultra. Tu compares uniquement les <strong>caractéristiques</strong> — puissance, mémoire, stockage — on s'occupe du reste : sélection des composants, montage à la main et livraison, <strong>tout est inclus dans le prix affiché</strong>.</p>
+            <p class="lead">10 machines, du <strong>Clipia H1</strong> bureautique au <strong>Clipia H10</strong> IA ultra. Tu compares uniquement les <strong>caractéristiques</strong> — puissance, mémoire, stockage — on s'occupe du reste : sélection des composants, montage à la main et livraison, <strong>tout est inclus dans le prix affiché</strong>. Tous nos appareils sont garantis trois ans.</p>
             <div class="cta-row">
               <a class="btn btn-pri" href="#gamme">Voir la gamme H1 → H10</a>
               <a class="btn btn-sec" href="#configurateur">Créer ma configuration</a>
@@ -348,6 +348,7 @@
               <span class="hbadge"><b>✓</b> Clipia OS installé</span>
               <span class="hbadge"><b>✓</b> Prêt à l'emploi</span>
               <span class="hbadge"><b>✓</b> IA Clipia X10 Ultra embarquée</span>
+              <span class="hbadge"><b>✓</b> Garantie 3 ans</span>
             </div>
           </div>
           <div class="hero-img">
@@ -530,7 +531,7 @@
           cpu:'8 cœurs / 16 threads · 4,6 GHz', ram:'32 Go', ssd:'1 To SSD rapide', gpu:'Graphique intégré Radeon Vega 8',
           use:'Développement web et mobile : environnements de dev, conteneurs et machines virtuelles légères sans broncher.',
           details:['32 Go de mémoire : IDE, navigateur, conteneurs et base de données en même temps.','Processeur 8 cœurs pour des compilations rapides.','Stockage SSD rapide : projets et dépendances chargés instantanément.','Idéal : développeurs web, étudiants en informatique, makers.','IA embarquée en local : Clipia X10 Ultra'] },
-        { id:'H4', name:'Code Pro', cat:'programmation', catLabel:'Programmation', img:'assets/h4-monte.webp', alt:'Vrai boîtier noir à façade bois véritable, grille diagonale et panneau latéral plein', perf:68, price:2071.31, buy:'https://buy.stripe.com/5kQ28rcgxdAL0AM9dU4F21M',
+        { id:'H4', name:'Code Pro', cat:'programmation', catLabel:'Programmation', img:'assets/h4-monte.webp', alt:'Vrai boîtier noir à façade bois véritable, grille diagonale et panneau latéral plein', perf:68, price:2149, buy:'https://buy.stripe.com/5kQ6oH3K140babm0Ho4F227',
           boitier:'Boîtier noir et bois véritable, façade grillagée bordée de bois, 3 ventilateurs 120 mm à l\u2019avant et 1 ventilateur 140 mm à l\u2019arrière inclus, carte graphique jusqu\u2019à 408 mm',
           cpu:'16 cœurs / 32 threads · 4,8 GHz', ram:'32 Go', ssd:'2 To SSD très rapide', gpu:'GeForce RTX 5060 Ti · 8 Go',
           use:'Gros projets, compilation lourde, virtualisation et un peu de création 3D : la station de dev qui ne dit jamais non.',
@@ -630,7 +631,7 @@
             '<li style="grid-column:1/-1"><span>Boîtier — modèle réel, entrepôt local</span><b>' + m.boitier + '</b></li>' + '<li style="grid-column:1/-1"><span>Intelligence artificielle</span><b>Clipia X10 Ultra embarquée en local</b></li></ul>' +
             '<details class="more"><summary>En savoir plus</summary><div class="txt"><ul>' + details + '</ul>' +
             '<p>Prix total : <strong style="color:var(--txt)">' + fmt(m.price) + '</strong> — montage main &amp; livraison inclus, sans aucun autre frais.</p>' +
-            '<p>Clipia OS installé, machine testée avant envoi, garantie 2 ans.</p></div></details>' +
+            '<p>Clipia OS installé, machine testée avant envoi. Tous nos appareils sont garantis trois ans.</p></div></details>' +
             '<div class="price-row"><div class="price">' + fmt(m.price) + '<small>✓ montage + livraison inclus' + (m.note ? '<br><span class="sg-note">' + m.note + '</span>' : '') + '</small></div>' +
             '<div class="actions"><button class="fichebtn" type="button">Fiche complète</button>' +
             '<button class="add" type="button">Ajouter au panier</button>' + (m.buy ? '<a class="stripe-link" href="' + m.buy + '" target="_blank" rel="noopener">Acheter</a>' : '') + '</div></div></div>';
@@ -701,7 +702,7 @@
           '<ul class="det">' + details + '</ul>' +
           '<ul class="lines breakdown">' +
           '<li class="total"><span>Total' + (m.note ? ' <span class="sg-note">' + m.note + '</span>' : '') + '</span><span id="ficheTotal">' + fmt(m.price) + '</span></li></ul>' + optsHtml +
-          '<p class="use">Clipia OS installé, machine testée avant envoi, garantie 2 ans. ' + (m.buy ? 'Paiement sécurisé par Stripe. Livraison : 10 €, incluse dans le lien de paiement.' : 'Configuration en préparation — bientôt disponible à la commande.') + '</p>' +
+          '<p class="use">Clipia OS installé, machine testée avant envoi. Tous nos appareils sont garantis trois ans. ' + (m.buy ? 'Paiement sécurisé par Stripe. Livraison : 10 €, incluse dans le lien de paiement.' : 'Configuration en préparation — bientôt disponible à la commande.') + '</p>' +
           '<button class="btn btn-pri" id="ficheAdd" type="button">Ajouter le Clipia ' + m.id + ' au panier — ' + fmt(m.price) + '</button>' + (m.buy ? '<a class="btn-stripe" id="ficheBuy" href="' + m.buy + '" target="_blank" rel="noopener">Acheter maintenant — paiement sécurisé Stripe</a>' : '') + '</div></div>';
         document.getElementById('ficheAdd').addEventListener('click', function(){
           var tot = m.price; var chosen = [];
