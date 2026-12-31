@@ -150,6 +150,10 @@
       .osband{margin-top:20px;border:1px solid var(--violet);border-radius:var(--radius);padding:22px;background:radial-gradient(600px 200px at 90% 0%,rgba(139,92,246,.28),transparent 60%),var(--panel);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
       @media(max-width:640px){ .osband{grid-template-columns:1fr} }
       .osband h3{margin:0 0 5px;font-size:1.3rem}
+      .videoband{margin-top:20px;border:1px solid var(--gold);border-radius:var(--radius);padding:22px;background:var(--panel)}
+      .videoband h3{margin:0 0 6px;font-size:1.3rem}
+      .videoband p{margin:0 0 14px;color:var(--muted)}
+      .videoband video{width:100%;height:auto;display:block;border-radius:12px;background:#000}
       .osband p{margin:0;color:var(--muted);max-width:44rem}
 
       /* ---------- Panier ---------- */
@@ -449,6 +453,11 @@
             <p>Chaque Clipia PC arrive avec Clipia OS, l'interface créée à partir de Clipia X10 Ultra : bureau propre, recherche directe, réglages par simple demande. Aucun logiciel inutile préinstallé — la machine démarre nette, rapide, à toi.</p>
           </div>
         </div>
+        <div class="videoband">
+          <h3>Clipia X10 Ultra et FCLM S3, embarqués dans chaque machine</h3>
+          <p>Chaque ordinateur de la gamme, de la H1 à la H10, est équipé de notre propre système Clipia X10 Ultra et de notre intelligence artificielle FCLM, version S3. Tout fonctionne en local, directement chez vous : c'est gratuit, et votre machine reçoit des mises à jour régulières. Regardez la présentation :</p>
+          <video controls preload="none" poster="assets/fclm-poster.jpg" src="assets/presentation-fclm.mp4">Votre navigateur ne peut pas lire cette vidéo.</video>
+        </div>
       </section>
     </main>
 
@@ -631,7 +640,7 @@
             '<li style="grid-column:1/-1"><span>Boîtier — modèle réel, entrepôt local</span><b>' + m.boitier + '</b></li>' + '<li style="grid-column:1/-1"><span>Intelligence artificielle</span><b>Clipia X10 Ultra embarquée en local</b></li></ul>' +
             '<details class="more"><summary>En savoir plus</summary><div class="txt"><ul>' + details + '</ul>' +
             '<p>Prix total : <strong style="color:var(--txt)">' + fmt(m.price) + '</strong> — montage main &amp; livraison inclus, sans aucun autre frais.</p>' +
-            '<p>Clipia OS installé, machine testée avant envoi. Tous nos appareils sont garantis trois ans.</p></div></details>' +
+            '<p>Clipia OS installé, machine testée avant envoi. Tous nos appareils sont garantis trois ans.</p><p>Équipé de Clipia X10 Ultra et de FCLM S3 : intelligence artificielle en local, gratuite, avec mises à jour régulières.</p></div></details>' +
             '<div class="price-row"><div class="price">' + fmt(m.price) + '<small>✓ montage + livraison inclus' + (m.note ? '<br><span class="sg-note">' + m.note + '</span>' : '') + '</small></div>' +
             '<div class="actions"><button class="fichebtn" type="button">Fiche complète</button>' +
             '<button class="add" type="button">Ajouter au panier</button>' + (m.buy ? '<a class="stripe-link" href="' + m.buy + '" target="_blank" rel="noopener">Acheter</a>' : '') + '</div></div></div>';
